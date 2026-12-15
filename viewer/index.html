@@ -904,73 +904,34 @@
             </article>
 
             <section class="gtm-panel" id="gtmBriefSection">
-              <h2 class="gtm-panel-title">🎯 GTM サマリー &amp; 案件活用ガイド</h2>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                <h2 class="gtm-panel-title" style="margin:0;">GTM メモ（案件活用）</h2>
+                <div class="card-tags" style="margin:0;padding:0;">
+                  ${(deal.target_personas || []).slice(0, 3).map((p) => `<span class="mini-tag">${escapeHtml(String(p).replace(/[（(][^）)]*[）)]/g, '').trim())}</span>`).join('')}
+                </div>
+              </div>
 
               <div class="gtm-section">
-                <h3>30秒で把握する要点</h3>
+                <h3>要点</h3>
                 <ul class="gtm-summary-list">
                   ${(gtm.executive_summary || []).slice(0, 3).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
                 </ul>
               </div>
 
-              ${(deal.target_personas || []).length ? `
-                <div class="gtm-section">
-                  <h3>刺さるペルソナ</h3>
-                  <div class="card-tags">
-                    ${deal.target_personas.map((p) => `<span class="mini-tag">${escapeHtml(p)}</span>`).join('')}
-                  </div>
-                </div>` : ''}
-
               ${(deal.sales_angles || []).length ? `
                 <div class="gtm-section">
-                  <h3>まず使える商談の切り口</h3>
-                  <div class="angle-item">
-                    <div class="angle-scenario">${escapeHtml(deal.sales_angles[0].scenario)}</div>
-                    <div>${escapeHtml(deal.sales_angles[0].talk_track)}</div>
-                  </div>
+                  <h3>使える案件・切り口</h3>
+                  <ul class="gtm-summary-list">
+                    ${deal.sales_angles.slice(0, 2).map((a) => `<li><strong>${escapeHtml(String(a.scenario).replace(/[（(][^）)]*[）)]/g, '').trim())}:</strong> ${escapeHtml(String(a.talk_track).replace(/^[「『]|[」』]$/g, ''))}</li>`).join('')}
+                  </ul>
                 </div>` : ''}
 
-              ${(gtm.key_points || []).length ? `
+              ${deal.customer_share_message ? `
                 <details class="gtm-details">
-                  <summary>重要ポイント解説（ビジネス価値・差別化 / ${gtm.key_points.length}件）</summary>
+                  <summary>顧客共有用メモ（コピー可）</summary>
                   <div class="gtm-details-body">
-                    <div class="kp-grid">
-                      ${gtm.key_points.map((kp) => `
-                        <div class="kp-card">
-                          <strong>${escapeHtml(kp.heading)}</strong>
-                          <div>${escapeHtml(kp.detail)}</div>
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
-                </details>` : ''}
-
-              ${((deal.sales_angles || []).length > 1 || deal.customer_share_message) ? `
-                <details class="gtm-details">
-                  <summary>その他の商談トーク &amp; 顧客送付用メッセージ（コピー可）</summary>
-                  <div class="gtm-details-body">
-                    ${(deal.sales_angles || []).slice(1).map((a) => `
-                      <div class="angle-item">
-                        <div class="angle-scenario">${escapeHtml(a.scenario)}</div>
-                        <div>${escapeHtml(a.talk_track)}</div>
-                      </div>
-                    `).join('')}
-                    ${deal.customer_share_message ? `
-                      <div style="margin-top:10px;">
-                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">顧客送付用ショートメッセージ</div>
-                        <div class="share-box" id="shareMsg">${escapeHtml(deal.customer_share_message)}</div>
-                        <button class="copy-btn" id="copyShareBtn">メッセージをコピー</button>
-                      </div>` : ''}
-                  </div>
-                </details>` : ''}
-
-              ${(deal.watchouts_and_objections || []).length ? `
-                <details class="gtm-details">
-                  <summary>想定される質問・注意点と切り返し（${deal.watchouts_and_objections.length}件）</summary>
-                  <div class="gtm-details-body">
-                    <ul class="watchout-list">
-                      ${deal.watchouts_and_objections.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
-                    </ul>
+                    <div class="share-box" id="shareMsg">${escapeHtml(deal.customer_share_message)}</div>
+                    <button class="copy-btn" id="copyShareBtn">コピー</button>
                   </div>
                 </details>` : ''}
             </section>
