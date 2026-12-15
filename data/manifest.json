@@ -1,80 +1,80 @@
 {
-  "updatedAt": "2026-12-15T08:18:10.869Z",
+  "updatedAt": "2026-12-15T10:48:48.285Z",
   "processed": {
     "glean-grok-4-7": {
       "url": "https://www.glean.com/blog/glean-grok-4-7",
       "publishedAt": "2026-12-03",
-      "processedAt": "2026-12-15T07:49:56.506Z",
+      "processedAt": "2026-12-15T10:28:21.322Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "unified-search-for-ai-context": {
       "url": "https://www.glean.com/blog/unified-search-for-ai-context",
       "publishedAt": "2026-11-30",
-      "processedAt": "2026-12-15T07:54:21.081Z",
+      "processedAt": "2026-12-15T10:31:53.148Z",
       "localizedImages": 0,
       "totalImages": 8
     },
     "how-to-keep-brand-messaging-consistent-when-multiple-contributors-use-ai": {
       "url": "https://www.glean.com/blog/how-to-keep-brand-messaging-consistent-when-multiple-contributors-use-ai",
       "publishedAt": "2026-11-19",
-      "processedAt": "2026-12-15T07:58:35.450Z",
+      "processedAt": "2026-12-15T10:35:23.285Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "how-to-optimize-enterprise-search-for-better-workplace-answers": {
       "url": "https://www.glean.com/blog/how-to-optimize-enterprise-search-for-better-workplace-answers",
       "publishedAt": "2026-11-17",
-      "processedAt": "2026-12-15T08:03:06.328Z",
+      "processedAt": "2026-12-15T10:39:00.706Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "ai-governance-in-financial-services-8-best-practices-for-scaling-ai-safely": {
       "url": "https://www.glean.com/blog/ai-governance-in-financial-services-8-best-practices-for-scaling-ai-safely",
       "publishedAt": "2026-11-16",
-      "processedAt": "2026-12-15T08:07:58.034Z",
+      "processedAt": "2026-12-15T10:42:55.478Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "memory-enterprise-context": {
       "url": "https://www.glean.com/blog/memory-enterprise-context",
       "publishedAt": "2026-11-11",
-      "processedAt": "2026-12-15T08:09:55.035Z",
+      "processedAt": "2026-12-15T10:44:07.229Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "glean-auto-routing": {
       "url": "https://www.glean.com/blog/glean-auto-routing",
       "publishedAt": "2026-11-11",
-      "processedAt": "2026-12-15T08:11:46.786Z",
+      "processedAt": "2026-12-15T10:45:13.074Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "glean-fireworks-ecosystem": {
       "url": "https://www.glean.com/blog/glean-fireworks-ecosystem",
       "publishedAt": "2026-11-03",
-      "processedAt": "2026-12-15T08:13:10.253Z",
+      "processedAt": "2026-12-15T10:45:59.946Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "glean-claude-marketplace": {
       "url": "https://www.glean.com/blog/glean-claude-marketplace",
       "publishedAt": "2026-10-26",
-      "processedAt": "2026-12-15T08:14:31.073Z",
+      "processedAt": "2026-12-15T10:46:34.880Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "glean-headless-agent-builder": {
       "url": "https://www.glean.com/blog/glean-headless-agent-builder",
       "publishedAt": "2026-10-21",
-      "processedAt": "2026-12-15T08:16:15.216Z",
+      "processedAt": "2026-12-15T10:47:35.230Z",
       "localizedImages": 0,
       "totalImages": 1
     },
     "glean-for-data-analysis": {
       "url": "https://www.glean.com/blog/glean-for-data-analysis",
       "publishedAt": "2026-10-20",
-      "processedAt": "2026-12-15T08:18:10.867Z",
+      "processedAt": "2026-12-15T10:48:48.284Z",
       "localizedImages": 0,
       "totalImages": 2
     }
