@@ -1,0 +1,88 @@
+name: Sync Glean Blog (JA)
+
+on:
+  schedule:
+    # 毎日 JST 08:00 (UTC 23:00) に日次自動更新
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      since_date:
+        description: '対象開始日 (YYYY-MM-DD)。空欄の場合は days を使用'
+        required: false
+        default: ''
+      days:
+        description: '過去何日分をスキャンするか（初回2ヶ月一括なら 60）'
+        required: false
+        default: '14'
+      limit:
+        description: '1回の実行で処理する最大記事数（空欄で無制限）'
+        required: false
+        default: ''
+      force:
+        description: '処理済み記事も再生成する場合は true'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glean-blog-ja-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run blog sync pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLOG_ENCRYPTION_KEY: ${{ secrets.BLOG_ENCRYPTION_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          VIEWER_PUBLIC_URL: ${{ vars.VIEWER_PUBLIC_URL }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-4-5' }}
+          GEMINI_VISION_MODEL: ${{ vars.GEMINI_VISION_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.since_date }}" ]; then
+            ARGS="$ARGS --since ${{ github.event.inputs.since_date }}"
+          elif [ -n "${{ github.event.inputs.days }}" ]; then
+            ARGS="$ARGS --days ${{ github.event.inputs.days }}"
+          else
+            ARGS="$ARGS --days 14"
+          fi
+          if [ -n "${{ github.event.inputs.limit }}" ]; then
+            ARGS="$ARGS --limit ${{ github.event.inputs.limit }}"
+          fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          node src/run.mjs $ARGS
+
+      - name: Commit and push updated encrypted content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ data/manifest.json
+          if git diff --cached --quiet; then
+            echo "No new articles to publish."
+            exit 0
+          fi
+          git commit -m "chore(blog): sync translated Glean blog posts ($(date -u +%Y-%m-%d))"
+          git push

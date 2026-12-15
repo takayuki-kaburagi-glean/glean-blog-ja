@@ -1,0 +1,22 @@
+{
+  "name": "glean-blog-ja",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Glean公式ブログの日本語全文訳・画像日本語化・GTM解説を日次自動生成し、glean-labs.dev から閲覧するパイプライン",
+  "scripts": {
+    "sync": "node src/run.mjs",
+    "sync:backfill": "node src/run.mjs --days 60",
+    "sync:dry": "node src/run.mjs --days 60 --dry-run",
+    "build:viewer": "node src/buildViewer.mjs",
+    "keygen": "node -e \"console.log(crypto.randomBytes(32).toString('base64'))\"",
+    "test": "node test/verify.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@google/genai": "^1.0.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "sharp": "^0.33.5"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "keep_english": [
+    "Glean",
+    "Work AI",
+    "Glean Assistant",
+    "Glean Agents",
+    "Glean Search",
+    "Glean Chat",
+    "Glean AI Gateway",
+    "Glean Protect",
+    "Glean Transform",
+    "Enterprise Graph",
+    "Knowledge Graph",
+    "MCP",
+    "RAG",
+    "SSO",
+    "RBAC",
+    "BYOK",
+    "GTM",
+    "ROI",
+    "API"
+  ],
+  "preferred_translations": {
+    "context layer": "コンテキストレイヤー",
+    "permissions-aware": "権限認識型（パーミッション認識）",
+    "enterprise search": "エンタープライズ検索",
+    "knowledge worker": "ナレッジワーカー",
+    "guardrails": "ガードレール",
+    "governance": "ガバナンス",
+    "grounding": "グラウンディング",
+    "hallucination": "ハルシネーション",
+    "connector": "コネクタ",
+    "workflow": "ワークフロー",
+    "auto routing": "オートルーティング"
+  }
+}
