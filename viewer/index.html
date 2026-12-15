@@ -421,6 +421,12 @@
       border-radius: 4px;
       font-size: 0.9em;
     }
+    .article-body mark.hl {
+      background: linear-gradient(transparent 20%, #fef9c3 20%, #fef9c3 92%, transparent 92%);
+      color: inherit;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
     .article-body pre code { background: transparent; padding: 0; }
     .article-body table {
       width: 100%;
@@ -620,6 +626,7 @@
     function renderInline(md) {
       let s = escapeHtml(md);
       s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/==([^=\n]+)==/g, '<mark class="hl">$1</mark>');
       s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
