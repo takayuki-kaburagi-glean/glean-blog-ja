@@ -55,7 +55,7 @@ jobs:
           BLOG_ENCRYPTION_KEY: ${{ secrets.BLOG_ENCRYPTION_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           VIEWER_PUBLIC_URL: ${{ vars.VIEWER_PUBLIC_URL }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-4-5' }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'claude-sonnet-4-6' }}
           GEMINI_VISION_MODEL: ${{ vars.GEMINI_VISION_MODEL || 'gemini-2.5-flash' }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image' }}
         run: |

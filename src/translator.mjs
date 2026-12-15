@@ -25,7 +25,7 @@ export async function translateAndAnalyzeArticle(article) {
     throw new Error('ANTHROPIC_API_KEY is not set.');
   }
 
-  const model = process.env.CLAUDE_MODEL || 'claude-sonnet-4-5';
+  const model = process.env.CLAUDE_MODEL || 'claude-sonnet-4-6';
   const client = new Anthropic({ apiKey });
   const glossary = await loadGlossary();
 
