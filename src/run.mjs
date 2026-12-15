@@ -65,7 +65,7 @@ async function main() {
       console.log(`  Fetched body (${article.markdownEn.length} chars, ${article.images.length} images)`);
 
       const [translated, processedImages] = await Promise.all([
-        translateAndAnalyzeArticle(article),
+        translateAndAnalyzeArticle(article, { cryptoKey }),
         processArticleImages(article, { skipLocalization: opts.skipImages }),
       ]);
 

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { importAesKey, encryptBytes, decryptBytes, encryptJson, decryptJson } from '../src/crypto.mjs';
+import { saveArticleContext, loadArticleContext } from '../src/contextStore.mjs';
 import { listBlogPosts, fetchBlogArticle, parseEnglishDate } from '../src/scraper.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -29,6 +30,12 @@ async function runTests() {
   const encBin = await encryptBytes(sampleBin, key);
   const decBin = await decryptBytes(encBin, key);
   assert.equal(Buffer.compare(decBin, sampleBin), 0);
+
+  const tmpSlug = 'verify-test-tmp-slug';
+  const savedPath = await saveArticleContext(tmpSlug, '# Test Context\n- Fact A', key);
+  const loadedCtx = await loadArticleContext(tmpSlug, key);
+  assert.equal(loadedCtx, '# Test Context\n- Fact A');
+  await fs.rm(savedPath, { force: true });
   console.log('   OK');
 
   console.log('3. Testing live scraper (past 60 days from glean.com/blog)...');

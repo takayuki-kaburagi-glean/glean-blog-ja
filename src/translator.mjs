@@ -2,13 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
+import { loadGtmContext, loadArticleContext } from './contextStore.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GLOSSARY_PATH = path.resolve(__dirname, '../config/glossary.json');
-const GTM_CONTEXT_PATH = path.resolve(__dirname, '../config/gtm-context.md');
 
 let cachedGlossary = null;
-let cachedGtmContext = null;
 
 async function loadGlossary() {
   if (!cachedGlossary) {
@@ -18,22 +17,11 @@ async function loadGlossary() {
   return cachedGlossary;
 }
 
-async function loadGtmContext() {
-  if (cachedGtmContext === null) {
-    try {
-      cachedGtmContext = await fs.readFile(GTM_CONTEXT_PATH, 'utf-8');
-    } catch {
-      cachedGtmContext = '';
-    }
-  }
-  return cachedGtmContext;
-}
-
 /**
  * Translate the full blog article to Japanese and generate GTM commentary & deal-usage proposals
  * using Claude API.
  */
-export async function translateAndAnalyzeArticle(article) {
+export async function translateAndAnalyzeArticle(article, { cryptoKey } = {}) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     throw new Error('ANTHROPIC_API_KEY is not set.');
@@ -41,13 +29,24 @@ export async function translateAndAnalyzeArticle(article) {
 
   const model = process.env.CLAUDE_MODEL || 'claude-sonnet-4-6';
   const client = new Anthropic({ apiKey });
-  const [glossary, gtmContext] = await Promise.all([loadGlossary(), loadGtmContext()]);
+  const [glossary, gtmContext, articleContext] = await Promise.all([
+    loadGlossary(),
+    loadGtmContext(cryptoKey),
+    loadArticleContext(article.slug, cryptoKey),
+  ]);
+
+  if (articleContext) {
+    console.log(`  [ctx] Loaded article-specific Glean context (${articleContext.length} chars)`);
+  }
 
   const systemPrompt = `あなたは Glean Japan のシニア Solutions Engineer 兼 プロダクトマーケティング担当です。
 Glean 公式ブログ記事（英語）を読み、日本法人 GTM チーム（AE / SE / BDR / CSM / Partner）向けの日本語版ページデータを JSON で生成します。
 
-【社内 GTM コンテキスト（最新のグローバル公式メッセージング・競合差別化）】
+【社内 GTM 共通コンテキスト（最新のグローバル公式メッセージング・競合差別化）】
 ${gtmContext || '（未設定）'}
+
+【この記事テーマに関する社内 Glean 個別コンテキスト（最優先で参照）】
+${articleContext || '（個別コンテキストなし。共通コンテキストとブログ原文のみを根拠に作成）'}
 
 【厳守ルール】
 1. 全文訳（body_ja_markdown）は省略・要約を一切せず、原文のすべての段落・見出し・箇条書き・表・引用・リンクを自然で読みやすい日本語に完全翻訳すること。
