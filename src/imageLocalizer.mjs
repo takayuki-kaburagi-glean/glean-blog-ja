@@ -147,7 +147,11 @@ async function localizeSvg(ai, svgString) {
  * - Returns optimized buffers (WebP for raster, SVG for vector) for both JA and EN
  */
 export async function processArticleImages(article, { skipLocalization = false } = {}) {
-  const ai = skipLocalization ? null : getGeminiClient();
+  const effectiveSkip = skipLocalization || !process.env.GEMINI_API_KEY;
+  if (!skipLocalization && !process.env.GEMINI_API_KEY) {
+    console.log('  [img] GEMINI_API_KEY is not set; skipping image localization (using original images).');
+  }
+  const ai = effectiveSkip ? null : getGeminiClient();
   const results = [];
 
   for (const img of article.images) {
@@ -161,7 +165,7 @@ export async function processArticleImages(article, { skipLocalization = false }
         let jaBuffer = buffer;
         let localized = false;
 
-        if (!skipLocalization) {
+        if (!effectiveSkip) {
           try {
             const res = await localizeSvg(ai, svgStr);
             if (res.localized) {
@@ -199,7 +203,7 @@ export async function processArticleImages(article, { skipLocalization = false }
       let jaWebp = enWebp;
       let localized = false;
 
-      if (!skipLocalization) {
+      if (!effectiveSkip) {
         try {
           const check = await detectTranslatableText(ai, pngBuffer);
           if (check.has_translatable_text) {
