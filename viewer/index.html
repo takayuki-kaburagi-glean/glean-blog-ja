@@ -260,7 +260,7 @@
       border: 1px solid var(--accent-border);
       border-radius: var(--radius);
       padding: 24px 28px;
-      margin-bottom: 24px;
+      margin: 24px 0;
       box-shadow: var(--shadow);
     }
     .gtm-panel-title {
@@ -341,6 +341,36 @@
       cursor: pointer;
     }
     .copy-btn:hover { background: var(--primary-hover); }
+    .gtm-details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .gtm-details summary {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+    .gtm-details summary::-webkit-details-marker { display: none; }
+    .gtm-details summary::after {
+      content: '＋';
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .gtm-details[open] summary::after { content: '－'; }
+    .gtm-details-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
     .watchout-list {
       background: var(--amber-bg);
       color: var(--amber-text);
@@ -860,64 +890,10 @@
               <div class="card-tags">
                 ${(post.tagsJa || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}
               </div>
+              <div style="margin-top:12px;">
+                <a class="orig-link" href="javascript:void(0)" id="jumpGtmLink">↓ GTM サマリー &amp; 案件活用ガイドへ移動</a>
+              </div>
               ${post.heroImage ? renderFigurePlaceholder(post.heroImage) : ''}
-            </section>
-
-            <section class="gtm-panel">
-              <h2 class="gtm-panel-title">🎯 GTM メンバー向けサマリー &amp; 案件活用ガイド</h2>
-
-              <div class="gtm-section">
-                <h3>30秒サマリー</h3>
-                <ul class="gtm-summary-list">
-                  ${(gtm.executive_summary || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
-                </ul>
-              </div>
-
-              ${(gtm.key_points || []).length ? `
-                <div class="gtm-section">
-                  <h3>重要ポイント解説（ビジネス価値・差別化）</h3>
-                  <div class="kp-grid">
-                    ${gtm.key_points.map((kp) => `
-                      <div class="kp-card">
-                        <strong>${escapeHtml(kp.heading)}</strong>
-                        <div>${escapeHtml(kp.detail)}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>` : ''}
-
-              <div class="gtm-section">
-                <h3>刺さるペルソナ</h3>
-                <div class="card-tags">
-                  ${(deal.target_personas || []).map((p) => `<span class="mini-tag">${escapeHtml(p)}</span>`).join('')}
-                </div>
-              </div>
-
-              ${(deal.sales_angles || []).length ? `
-                <div class="gtm-section">
-                  <h3>案件での活用提案・商談トークの切り口</h3>
-                  ${deal.sales_angles.map((a) => `
-                    <div class="angle-item">
-                      <div class="angle-scenario">${escapeHtml(a.scenario)}</div>
-                      <div>${escapeHtml(a.talk_track)}</div>
-                    </div>
-                  `).join('')}
-                </div>` : ''}
-
-              ${deal.customer_share_message ? `
-                <div class="gtm-section">
-                  <h3>顧客送付用ショートメッセージ（そのまま利用可）</h3>
-                  <div class="share-box" id="shareMsg">${escapeHtml(deal.customer_share_message)}</div>
-                  <button class="copy-btn" id="copyShareBtn">メッセージをコピー</button>
-                </div>` : ''}
-
-              ${(deal.watchouts_and_objections || []).length ? `
-                <div class="gtm-section">
-                  <h3>想定される質問・注意点と切り返し</h3>
-                  <ul class="watchout-list">
-                    ${deal.watchouts_and_objections.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
-                  </ul>
-                </div>` : ''}
             </section>
 
             <article class="article-body">
@@ -926,12 +902,91 @@
               </div>
               ${renderMarkdown(post.bodyJaMarkdown, post.images)}
             </article>
+
+            <section class="gtm-panel" id="gtmBriefSection">
+              <h2 class="gtm-panel-title">🎯 GTM サマリー &amp; 案件活用ガイド</h2>
+
+              <div class="gtm-section">
+                <h3>30秒で把握する要点</h3>
+                <ul class="gtm-summary-list">
+                  ${(gtm.executive_summary || []).slice(0, 3).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+                </ul>
+              </div>
+
+              ${(deal.target_personas || []).length ? `
+                <div class="gtm-section">
+                  <h3>刺さるペルソナ</h3>
+                  <div class="card-tags">
+                    ${deal.target_personas.map((p) => `<span class="mini-tag">${escapeHtml(p)}</span>`).join('')}
+                  </div>
+                </div>` : ''}
+
+              ${(deal.sales_angles || []).length ? `
+                <div class="gtm-section">
+                  <h3>まず使える商談の切り口</h3>
+                  <div class="angle-item">
+                    <div class="angle-scenario">${escapeHtml(deal.sales_angles[0].scenario)}</div>
+                    <div>${escapeHtml(deal.sales_angles[0].talk_track)}</div>
+                  </div>
+                </div>` : ''}
+
+              ${(gtm.key_points || []).length ? `
+                <details class="gtm-details">
+                  <summary>重要ポイント解説（ビジネス価値・差別化 / ${gtm.key_points.length}件）</summary>
+                  <div class="gtm-details-body">
+                    <div class="kp-grid">
+                      ${gtm.key_points.map((kp) => `
+                        <div class="kp-card">
+                          <strong>${escapeHtml(kp.heading)}</strong>
+                          <div>${escapeHtml(kp.detail)}</div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </details>` : ''}
+
+              ${((deal.sales_angles || []).length > 1 || deal.customer_share_message) ? `
+                <details class="gtm-details">
+                  <summary>その他の商談トーク &amp; 顧客送付用メッセージ（コピー可）</summary>
+                  <div class="gtm-details-body">
+                    ${(deal.sales_angles || []).slice(1).map((a) => `
+                      <div class="angle-item">
+                        <div class="angle-scenario">${escapeHtml(a.scenario)}</div>
+                        <div>${escapeHtml(a.talk_track)}</div>
+                      </div>
+                    `).join('')}
+                    ${deal.customer_share_message ? `
+                      <div style="margin-top:10px;">
+                        <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">顧客送付用ショートメッセージ</div>
+                        <div class="share-box" id="shareMsg">${escapeHtml(deal.customer_share_message)}</div>
+                        <button class="copy-btn" id="copyShareBtn">メッセージをコピー</button>
+                      </div>` : ''}
+                  </div>
+                </details>` : ''}
+
+              ${(deal.watchouts_and_objections || []).length ? `
+                <details class="gtm-details">
+                  <summary>想定される質問・注意点と切り返し（${deal.watchouts_and_objections.length}件）</summary>
+                  <div class="gtm-details-body">
+                    <ul class="watchout-list">
+                      ${deal.watchouts_and_objections.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+                    </ul>
+                  </div>
+                </details>` : ''}
+            </section>
           </div>
         `;
 
         document.getElementById('backBtn').onclick = () => {
           location.hash = '#/';
         };
+
+        const jumpBtn = document.getElementById('jumpGtmLink');
+        if (jumpBtn) {
+          jumpBtn.onclick = () => {
+            document.getElementById('gtmBriefSection')?.scrollIntoView({ behavior: 'smooth' });
+          };
+        }
 
         const copyBtn = document.getElementById('copyShareBtn');
         if (copyBtn) {
