@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T10:48:48.285Z",
+  "updatedAt": "2026-12-16T10:07:02.007Z",
   "processed": {
     "glean-grok-4-7": {
       "url": "https://www.glean.com/blog/glean-grok-4-7",
@@ -77,6 +77,13 @@
       "processedAt": "2026-12-15T10:48:48.284Z",
       "localizedImages": 0,
       "totalImages": 2
+    },
+    "decision-models-glean": {
+      "url": "https://www.glean.com/blog/decision-models-glean",
+      "publishedAt": "2026-12-15",
+      "processedAt": "2026-12-16T10:07:02.005Z",
+      "localizedImages": 0,
+      "totalImages": 6
     }
   }
 }
