@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T10:07:02.007Z",
+  "updatedAt": "2026-12-19T01:58:16.212Z",
   "processed": {
     "glean-grok-4-7": {
       "url": "https://www.glean.com/blog/glean-grok-4-7",
@@ -84,6 +84,20 @@
       "processedAt": "2026-12-16T10:07:02.005Z",
       "localizedImages": 0,
       "totalImages": 6
+    },
+    "glean-ai-gateway-auto-routing": {
+      "url": "https://www.glean.com/blog/glean-ai-gateway-auto-routing",
+      "publishedAt": "2026-12-18",
+      "processedAt": "2026-12-19T01:55:56.510Z",
+      "localizedImages": 0,
+      "totalImages": 5
+    },
+    "autosizing-ml-pipelines": {
+      "url": "https://www.glean.com/blog/autosizing-ml-pipelines",
+      "publishedAt": "2026-12-18",
+      "processedAt": "2026-12-19T01:58:16.210Z",
+      "localizedImages": 0,
+      "totalImages": 11
     }
   }
 }
